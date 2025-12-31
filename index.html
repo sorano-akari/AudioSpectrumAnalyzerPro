@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analyzer Pro Custom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <div class="pro-container">
+        <aside class="control-panel">
+            <header class="panel-header">
+                <h1>PRO ANALYZER</h1>
+                <button id="lang-toggle-btn" class="btn-mini">JP / EN</button>
+            </header>
+
+            <section class="control-group">
+                <h3 data-en="📁 FILE & PLAYBACK" data-jp="📁 ファイルと再生">📁 FILE & PLAYBACK</h3>
+                <input type="file" id="audio-file" accept="audio/*" hidden>
+                <button id="file-select-button" class="btn btn-main" data-en="🔊 LOAD AUDIO" data-jp="🔊 オーディオ読み込み">🔊 LOAD AUDIO</button>
+                <div class="playback-btns">
+                    <button id="toggle-play-button" class="btn" disabled data-en="▶️ PLAY" data-jp="▶️ 再生">▶️ PLAY</button>
+                    <button id="rewind-button" class="btn" disabled data-en="⏪ REWIND" data-jp="⏪ 頭出し">⏪ REWIND</button>
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3 data-en="📐 VISUAL LAYOUT" data-jp="📐 ビジュアルレイアウト">📐 VISUAL LAYOUT</h3>
+                <div class="flex-row">
+                    <input type="checkbox" id="circle-mode-checkbox">
+                    <label for="circle-mode-checkbox" data-en="CIRCLE MODE" data-jp="サークルモード">CIRCLE MODE</label>
+                </div>
+                <div class="flex-row">
+                    <input type="checkbox" id="trapezoid-mode-checkbox">
+                    <label for="trapezoid-mode-checkbox" data-en="FILL GAPS (TRAPEZOID)" data-jp="隙間を埋める (台形)">FILL GAPS (TRAPEZOID)</label>
+                </div>
+                
+                <label data-en="BAND MODE" data-jp="バンド数設定">BAND MODE</label>
+                <select id="resolution-mode-select">
+                    <option value="detail" data-en="DETAIL (FFT BINS)" data-jp="詳細 (FFT)">DETAIL (FFT BINS)</option>
+                    <option value="group" selected data-en="GROUP (20 BANDS)" data-jp="グループ (20バンド)">GROUP (20 BANDS)</option>
+                </select>
+
+                <label data-en="FFT RESOLUTION (Detail)" data-jp="FFT解像度 (詳細モード時)">FFT RESOLUTION (Detail)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="fft-size" value="8192" checked> 4096</label>
+                    <label><input type="radio" name="fft-size" value="4096"> 2048</label>
+                    <label><input type="radio" name="fft-size" value="2048"> 1024</label>
+                    <label><input type="radio" name="fft-size" value="1024"> 512</label>
+                    <label><input type="radio" name="fft-size" value="512"> 256</label>
+                </div>
+
+                <div class="flex-row">
+                    <input type="checkbox" id="peak-hold-checkbox" checked>
+                    <label for="peak-hold-checkbox" data-en="PEAK HOLD" data-jp="ピークホールド">PEAK HOLD</label>
+                </div>
+                <div class="flex-row">
+                    <input type="checkbox" id="show-grid-checkbox" checked>
+                    <label for="show-grid-checkbox" data-en="SHOW GRID" data-jp="グリッド表示">SHOW GRID</label>
+                </div>
+                <div class="flex-row">
+                    <input type="checkbox" id="show-labels-checkbox" checked>
+                    <label for="show-labels-checkbox" data-en="SHOW LABELS" data-jp="ラベル表示">SHOW LABELS</label>
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3 data-en="🌈 COLOR & CHROMA" data-jp="🌈 カラーとクロマキー">🌈 COLOR & CHROMA</h3>
+                <label data-en="COLOR MODE" data-jp="カラーモード">COLOR MODE</label>
+                <select id="color-select">
+                    <option value="hifi" selected data-en="HI-FI (FIXED GRAD)" data-jp="HI-FI (固定グラデ)">HI-FI (FIXED GRAD)</option>
+                    <option value="hifi2" data-en="HI-FI 2 (DYNAMIC)" data-jp="HI-FI 2 (単色動的)">HI-FI 2 (DYNAMIC)</option>
+                    <option value="muffet" data-en="MUFFET (RAINBOW)" data-jp="マフェット (虹色)">MUFFET (RAINBOW)</option>
+                    <option value="mono" data-en="MONO (BLUE)" data-jp="モノ (青)">MONO (BLUE)</option>
+                    <option value="mono_yellow" data-en="MONO (YELLOW)" data-jp="モノ (黄)">MONO (YELLOW)</option>
+                </select>
+                <label data-en="UI THEME" data-jp="UIテーマ">UI THEME</label>
+                <select id="theme-select">
+                    <option value="theme-dark">CYBER DARK</option>
+                    <option value="theme-silver">CLASSIC SILVER</option>
+                    <option value="theme-matrix">MATRIX HACK</option>
+                </select>
+                <label data-en="CHROMA KEY" data-jp="クロマキー用背景">CHROMA KEY</label>
+                <select id="chroma-mode-select">
+                    <option value="off" data-en="OFF" data-jp="オフ">OFF</option>
+                    <option value="green" data-en="GREEN SCREEN" data-jp="グリーンバック">GREEN SCREEN</option>
+                    <option value="blue" data-en="BLUE SCREEN" data-jp="ブルーバック">BLUE SCREEN</option>
+                </select>
+            </section>
+
+            <section class="control-group">
+                <h3 data-en="🎛️ ADJUSTMENTS" data-jp="🎛️ パラメータ微調整">🎛️ ADJUSTMENTS</h3>
+                <label data-en="INNER RADIUS (Circle)" data-jp="内径 (サークルモード)">INNER RADIUS (Circle)</label>
+                <input type="range" id="inner-radius-slider" min="0" max="300" value="100">
+                <label data-en="AMP SCALE (MAX)" data-jp="増幅率 (高さ)">AMP SCALE (MAX)</label>
+                <input type="range" id="amplitude-scale-slider" min="0.5" max="8.0" step="0.1" value="1.5">
+                <label data-en="SENSITIVITY (MIN)" data-jp="感度 (足切り閾値)">SENSITIVITY (MIN)</label>
+                <input type="range" id="sensitivity-slider" min="0" max="150" value="0">
+                <label data-en="GRID THICKNESS" data-jp="線の太さ">GRID THICKNESS</label>
+                <input type="range" id="grid-size-slider" min="0.5" max="5" step="0.5" value="1">
+                <label data-en="LABEL FONT SIZE" data-jp="フォントサイズ">LABEL FONT SIZE</label>
+                <input type="range" id="label-size-slider" min="8" max="24" step="1" value="12">
+            </section>
+
+            <section class="control-group">
+                <h3 data-en="💾 PRESET" data-jp="💾 プリセット管理">💾 PRESET</h3>
+                <button id="save-local-btn" class="btn" data-en="💾 SAVE TO BROWSER" data-jp="💾 ブラウザに保存">💾 SAVE TO BROWSER</button>
+                <button id="export-json-btn" class="btn" data-en="📤 EXPORT JSON" data-jp="📤 設定ファイル書き出し">📤 EXPORT JSON</button>
+                <button id="import-json-trigger" class="btn" data-en="📥 IMPORT JSON" data-jp="📥 設定ファイル読み込み">📥 IMPORT JSON</button>
+                <input type="file" id="import-json-file" accept=".json" hidden>
+            </section>
+        </aside>
+
+        <main class="visualizer-main">
+            <div class="canvas-container">
+                <canvas id="audio-visualizer"></canvas>
+            </div>
+            <div class="progress-bar-container" id="progress-bar-container">
+                <div id="progress-bar"></div>
+                <div id="playhead"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
